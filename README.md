@@ -7,6 +7,7 @@
 The objective of this protocol is to allow a receiver of messages to know when every participant has `completed` their work.
 
 0. The receiever ought make available an idempotent `mpsc-completion-hello` message and a `mpsc-completion-done` that consumers can easily send.
+   - An optional `name` attribute may be provided to identify the participant. if the name is heirarchical, colon separation is recommended.
 1. Each client transmits a `mpsc-completion-hello` message when it begins it's process, at an early opportunity.
 2. Clients send data or do work as usual.
 3. Clients send a `mpsc-completion-done` message when they terminate
